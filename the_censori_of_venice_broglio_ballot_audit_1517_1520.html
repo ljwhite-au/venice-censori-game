@@ -1,0 +1,1781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE CENSORI OF VENICE: Broglio &amp; Ballot Audit (1517–1520)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+    :root {
+      --parchment: #f4ebd9;
+      --parchment-dark: #e6d7b9;
+      --parchment-light: #fbf6ec;
+      --ink: #1e1812;
+      --ink-muted: #57493a;
+      --crimson: #8b1e24;
+      --crimson-dark: #5e1116;
+      --gold: #b88b2a;
+      --gold-light: #e5c473;
+      --verdigris: #1f5e53;
+      --rule-line: rgba(94, 68, 38, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: #231912;
+      background-image:
+        radial-gradient(circle at 20% 15%, rgba(184, 139, 42, 0.14), transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(139, 30, 36, 0.18), transparent 50%),
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 2px, transparent 2px, transparent 8px);
+      color: var(--ink);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Cinzel', Georgia, serif;
+    }
+
+    .font-mono-ledger {
+      font-family: 'IBM Plex Mono', monospace;
+    }
+
+    .parchment-sheet {
+      background: linear-gradient(180deg, var(--parchment-light) 0%, var(--parchment) 55%, var(--parchment-dark) 100%);
+      border: 1px solid rgba(184, 139, 42, 0.55);
+      box-shadow:
+        0 14px 36px rgba(0, 0, 0, 0.45),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.65);
+      border-radius: 14px;
+    }
+
+    .ruled-ledger {
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 29px,
+        var(--rule-line) 30px
+      );
+    }
+
+    .crimson-seal-btn {
+      background: linear-gradient(180deg, #a3252c 0%, var(--crimson) 55%, var(--crimson-dark) 100%);
+      color: #fdf7ea;
+      border: 1px solid #e2b857;
+      box-shadow: 0 4px 12px rgba(94, 17, 22, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      transition: transform 0.14s ease, filter 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .crimson-seal-btn:hover:not(:disabled) {
+      filter: brightness(1.07);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(94, 17, 22, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    .crimson-seal-btn:active:not(:disabled) {
+      transform: translateY(1px) scale(0.99);
+    }
+
+    .crimson-seal-btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    .brass-btn {
+      background: linear-gradient(180deg, #f8eccf 0%, #e6cfa0 100%);
+      color: var(--ink);
+      border: 1px solid rgba(145, 105, 24, 0.55);
+      box-shadow: 0 2px 6px rgba(30, 24, 18, 0.12);
+      transition: transform 0.14s ease, background 0.14s ease;
+    }
+
+    .brass-btn:hover {
+      background: linear-gradient(180deg, #fff4db 0%, #edd9ae 100%);
+      transform: translateY(-1px);
+    }
+
+    .brass-btn:active {
+      transform: translateY(1px);
+    }
+
+    .wax-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      border: 1px solid rgba(184, 139, 42, 0.6);
+      background: rgba(139, 30, 36, 0.1);
+      color: var(--crimson-dark);
+    }
+
+    .clue-chip {
+      transition: all 0.16s ease;
+      border: 1px solid rgba(120, 86, 36, 0.32);
+      background: rgba(255, 252, 244, 0.72);
+    }
+
+    .clue-chip:hover {
+      border-color: var(--crimson);
+      background: rgba(255, 255, 255, 0.95);
+    }
+
+    .clue-chip.inspected {
+      border-color: var(--verdigris);
+      background: rgba(31, 94, 83, 0.09);
+    }
+
+    .option-card {
+      border: 1.5px solid rgba(110, 78, 32, 0.32);
+      background: rgba(255, 251, 242, 0.78);
+      transition: all 0.15s ease;
+    }
+
+    .option-card:hover:not(:disabled) {
+      border-color: var(--crimson);
+      background: #fffdf8;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(60, 35, 15, 0.1);
+    }
+
+    .option-card.selected {
+      border-color: var(--crimson);
+      background: rgba(139, 30, 36, 0.08);
+      box-shadow: inset 0 0 0 1px var(--crimson);
+    }
+
+    /* Custom range slider for sortition lab */
+    input[type="range"].venetian-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(94, 68, 38, 0.22);
+      outline: none;
+    }
+
+    input[type="range"].venetian-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #c7323b, var(--crimson-dark));
+      border: 2px solid var(--gold-light);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+      cursor: pointer;
+    }
+
+    input[type="range"].venetian-slider::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #c7323b, var(--crimson-dark));
+      border: 2px solid var(--gold-light);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+      cursor: pointer;
+    }
+
+    /* Hide scrollbar on mobile horizontal pill strip while allowing scroll */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="p-2 sm:p-4 md:p-6">
+  <!-- Live Toast / Message Box (no alert/confirm used anywhere) -->
+  <div
+    id="toastBox"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 hidden max-w-[92vw] sm:max-w-md px-4 py-2.5 rounded-xl bg-[#241612] text-[#fdf6e7] border border-[#e2b857] shadow-2xl text-sm sm:text-base font-medium text-center"
+  ></div>
+
+  <div class="max-w-5xl mx-auto space-y-3 sm:space-y-4">
+    <!-- Top Header & Controls -->
+    <header class="parchment-sheet p-3.5 sm:p-5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div class="space-y-1">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="wax-badge">
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2" />
+                <path d="M12 6l1.8 3.7 4.1.6-3 2.9.7 4.1L12 15.3l-3.6 2 .7-4.1-3-2.9 4.1-.6L12 6z" />
+              </svg>
+              Serenissima • 1517–1520
+            </span>
+            <span class="font-mono-ledger text-xs sm:text-[13px] text-[#5c4732] bg-[#e9d9b9]/75 px-2.5 py-0.5 rounded-full border border-[#b88b2a]/35">
+              Sanudo Diarii Vols. XXIV–XXVIII
+            </span>
+          </div>
+          <h1 class="font-display text-lg sm:text-2xl md:text-[26px] font-extrabold tracking-wide text-[#261811] leading-snug">
+            THE CENSORI OF VENICE: Broglio &amp; Ballot Audit (1517–1520)
+          </h1>
+          <p class="text-sm sm:text-base text-[#4a3928] leading-snug">
+            Serve as an electoral auditor policing <em class="font-semibold">broglio</em>, oath-taking, and <em class="font-semibold">pugni di balote</em> from the September 1517 decree through the 30 March 1520 survival vote.
+          </p>
+        </div>
+
+        <!-- Action Buttons: Audio Toggle, Share / Copy Link, Play Again -->
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button
+            id="audioToggleBtn"
+            type="button"
+            class="brass-btn px-3 py-2 rounded-xl text-sm font-semibold flex items-center gap-1.5 min-h-[42px]"
+            aria-pressed="true"
+            title="Toggle Web Audio sound effects"
+          >
+            <span id="audioIcon" aria-hidden="true">🔊</span>
+            <span id="audioLabel">Sound On</span>
+          </button>
+
+          <button
+            id="shareLinkBtn"
+            type="button"
+            class="brass-btn px-3 py-2 rounded-xl text-sm font-semibold flex items-center gap-1.5 min-h-[42px]"
+            title="Share or copy game link"
+          >
+            <span aria-hidden="true">🔗</span>
+            <span>Share / Copy Link</span>
+          </button>
+
+          <button
+            id="resetGameBtn"
+            type="button"
+            class="crimson-seal-btn px-3.5 py-2 rounded-xl text-sm font-semibold flex items-center gap-1.5 min-h-[42px]"
+            title="Reset all progress and play again"
+          >
+            <span aria-hidden="true">↺</span>
+            <span>Play Again</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Live Audit Meters -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3 mt-4 pt-3.5 border-t border-[#9c7438]/25">
+        <!-- Mandate Survival -->
+        <div class="bg-[#fffaf0]/80 border border-[#9c7438]/30 rounded-xl p-2.5 sm:p-3">
+          <div class="flex items-center justify-between text-xs sm:text-sm font-bold uppercase tracking-wider text-[#5e1116] mb-1">
+            <span class="font-display">Mandate Survival</span>
+            <span id="mandateValue" class="font-mono-ledger text-sm">75%</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-[#e2d1b0] overflow-hidden">
+            <div id="mandateBar" class="h-full rounded-full transition-all duration-300 bg-[#8b1e24]" style="width: 75%;"></div>
+          </div>
+          <p id="mandateSub" class="text-xs text-[#5c4732] mt-1">Target: Survive 30 Mar 1520 (104–95)</p>
+        </div>
+
+        <!-- Council Trust -->
+        <div class="bg-[#fffaf0]/80 border border-[#9c7438]/30 rounded-xl p-2.5 sm:p-3">
+          <div class="flex items-center justify-between text-xs sm:text-sm font-bold uppercase tracking-wider text-[#1f5e53] mb-1">
+            <span class="font-display">Council Trust</span>
+            <span id="trustValue" class="font-mono-ledger text-sm">70%</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-[#e2d1b0] overflow-hidden">
+            <div id="trustBar" class="h-full rounded-full transition-all duration-300 bg-[#1f5e53]" style="width: 70%;"></div>
+          </div>
+          <p id="trustSub" class="text-xs text-[#5c4732] mt-1">Maggior Consiglio &amp; Pregadi credibility</p>
+        </div>
+
+        <!-- Audit Accuracy -->
+        <div class="bg-[#fffaf0]/80 border border-[#9c7438]/30 rounded-xl p-2.5 sm:p-3">
+          <div class="flex items-center justify-between text-xs sm:text-sm font-bold uppercase tracking-wider text-[#7a5614] mb-1">
+            <span class="font-display">Audit Accuracy</span>
+            <span id="accuracyValue" class="font-mono-ledger text-sm">0 / 0 (—)</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-[#e2d1b0] overflow-hidden">
+            <div id="accuracyBar" class="h-full rounded-full transition-all duration-300 bg-[#b88b2a]" style="width: 0%;"></div>
+          </div>
+          <p id="docketProgressSub" class="text-xs text-[#5c4732] mt-1">Dossiers resolved: 0 of 8</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Primary Mode Switcher: Audit Dossiers vs Quattro Mani Sortition Lab -->
+    <nav class="flex flex-wrap items-center justify-between gap-2" aria-label="Primary game modes">
+      <div class="flex items-center gap-2 w-full sm:w-auto">
+        <button
+          id="tabDossiersBtn"
+          type="button"
+          class="flex-1 sm:flex-initial crimson-seal-btn px-4 py-2.5 rounded-xl font-display text-xs sm:text-sm font-bold tracking-wider uppercase min-h-[44px]"
+        >
+          📜 Audit Dossiers (1517–1520)
+        </button>
+        <button
+          id="tabSortitionBtn"
+          type="button"
+          class="flex-1 sm:flex-initial brass-btn px-4 py-2.5 rounded-xl font-display text-xs sm:text-sm font-bold tracking-wider uppercase min-h-[44px]"
+        >
+          🎲 Quattro Mani Simulator
+        </button>
+      </div>
+
+      <button
+        id="archivalNoteToggleBtn"
+        type="button"
+        class="brass-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold min-h-[40px] w-full sm:w-auto text-center"
+      >
+        📌 Archival Note: 6 Feb 1518 Bando (ASVe)
+      </button>
+    </nav>
+
+    <!-- Collapsible Historical / Archival Note on 6 Feb 1518 ASVe Bando -->
+    <section id="archivalNotePanel" class="hidden parchment-sheet p-3.5 sm:p-4 border-l-4 border-l-[#8b1e24]">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h2 class="font-display text-sm sm:text-base font-bold text-[#5e1116] uppercase tracking-wide">
+            Archival Boundary Note — 6 February 1517 <em>more veneto</em> (= 6 February 1518) Contumacy <em>Bando</em>
+          </h2>
+          <p class="text-sm sm:text-base text-[#2d2116] mt-1 leading-relaxed">
+            In the <em>Venice &amp; The Censori (1517–1520)</em> forensic record, the <strong>6 February 1518</strong> (<em>m.v.</em>) contumacy banishment (<em>bando</em>) intersecting <em>Censori</em> discipline is explicitly flagged as an <strong>ASVe archival register item</strong> rather than a fully printed verbatim decree in the surviving Sanudo <em>Diarii</em> Vol. XXV scan. Good electoral auditors separate verified primary-source records from unprinted archival leads rather than fabricating missing figures.
+          </p>
+        </div>
+        <button
+          id="closeArchivalNoteBtn"
+          type="button"
+          class="brass-btn px-2.5 py-1 rounded-lg text-xs font-bold shrink-0"
+          aria-label="Close archival note"
+        >
+          ✕
+        </button>
+      </div>
+    </section>
+
+    <!-- End-of-Campaign Debrief Banner (Shown on Win/Loss) -->
+    <section id="debriefBanner" class="hidden parchment-sheet p-4 sm:p-6 border-2 border-[#8b1e24]">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3 border-b border-[#9c7438]/30">
+        <div>
+          <span id="debriefKicker" class="wax-badge">Campaign Debrief</span>
+          <h2 id="debriefTitle" class="font-display text-xl sm:text-2xl font-extrabold text-[#261811] mt-1"></h2>
+        </div>
+        <button
+          id="debriefReplayBtn"
+          type="button"
+          class="crimson-seal-btn px-4 py-2.5 rounded-xl font-display text-xs sm:text-sm font-bold uppercase tracking-wider min-h-[44px] shrink-0"
+        >
+          ↺ Play Again
+        </button>
+      </div>
+      <p id="debriefSummary" class="text-base sm:text-lg text-[#2c2015] mt-3 leading-relaxed"></p>
+      <div id="debriefStats" class="grid grid-cols-3 gap-2 sm:gap-4 mt-4 text-center"></div>
+      <div id="debriefLessons" class="mt-4 bg-[#fffaf0]/80 rounded-xl p-3.5 border border-[#9c7438]/25 text-sm sm:text-base text-[#3b2c1d]"></div>
+    </section>
+
+    <!-- VIEW 1: AUDIT DOSSIERS (1517–1520) -->
+    <main id="dossiersView" class="space-y-3 sm:space-y-4">
+      <!-- Horizontal Mobile-Friendly Dossier Selector Strip -->
+      <div class="parchment-sheet p-2.5 sm:p-3">
+        <div class="flex items-center justify-between mb-2 px-1">
+          <span class="font-display text-xs sm:text-sm font-bold uppercase tracking-wider text-[#57493a]">
+            Select Chronological Dossier (1517–1520)
+          </span>
+          <span class="font-mono-ledger text-xs text-[#57493a]" id="dossierCounterLabel">Dossier 1 / 8</span>
+        </div>
+        <div id="dossierPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+      </div>
+
+      <!-- Active Dossier Card -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 sm:gap-4">
+        <!-- Left Column: Historical Brief & Inspectable Ledger Clues -->
+        <article class="lg:col-span-7 parchment-sheet p-4 sm:p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#9c7438]/25 pb-3">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="dossierDateBadge" class="font-mono-ledger text-xs font-semibold px-2.5 py-0.5 rounded-md bg-[#2b2d42] text-[#fdf6e7]"></span>
+                <span id="dossierStatusBadge" class="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-md bg-[#e6d7b9] text-[#57493a]"></span>
+              </div>
+              <h2 id="dossierTitle" class="font-display text-lg sm:text-xl font-extrabold text-[#23160f] mt-1.5 leading-snug"></h2>
+            </div>
+          </div>
+
+          <p id="dossierNarrative" class="text-base sm:text-[17px] text-[#241911] leading-relaxed"></p>
+
+          <!-- Ruled Primary-Source Ledger / Evidence Box -->
+          <div class="rounded-xl border border-[#8c6227]/40 bg-[#fffdf7] overflow-hidden">
+            <div class="bg-[#2b2d42] text-[#fdf6e7] px-3.5 py-2 flex items-center justify-between">
+              <span class="font-display text-xs sm:text-sm font-bold tracking-wider uppercase">
+                Primary-Source Ledger &amp; Clues
+              </span>
+              <span id="clueInspectProgress" class="font-mono-ledger text-xs text-[#e5c473]">0/3 Clues Examined</span>
+            </div>
+
+            <div class="p-3 sm:p-3.5 space-y-2 ruled-ledger">
+              <p class="text-xs sm:text-sm italic text-[#57493a] mb-2">
+                Tap each ledger entry below to inspect the primary-source record before rendering your audit ruling:
+              </p>
+              <div id="clueList" class="space-y-2"></div>
+
+              <div id="activeClueDetail" class="mt-3 p-3 rounded-lg bg-[#f6ebd3]/90 border border-[#b88b2a]/50 text-sm sm:text-base text-[#21150e]">
+                Select a ledger clue above to read the archival detail and audit significance.
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Right Column: Audit Question & Ruling Options -->
+        <aside class="lg:col-span-5 parchment-sheet p-4 sm:p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-[#8b1e24]"></span>
+              <h3 class="font-display text-sm sm:text-base font-bold uppercase tracking-wider text-[#5e1116]">
+                Auditor's Ruling Required
+              </h3>
+            </div>
+
+            <p id="dossierQuestion" class="text-base sm:text-[17px] font-semibold text-[#1e1812] leading-snug"></p>
+
+            <div id="optionsContainer" class="space-y-2.5 pt-1"></div>
+          </div>
+
+          <div class="space-y-3 pt-2 border-t border-[#9c7438]/25">
+            <button
+              id="submitRulingBtn"
+              type="button"
+              class="w-full crimson-seal-btn py-3 px-4 rounded-xl font-display text-sm font-bold uppercase tracking-wider min-h-[46px]"
+            >
+              Seal &amp; Submit Audit Ruling
+            </button>
+
+            <!-- Feedback Box after submitting -->
+            <div id="rulingFeedback" class="hidden rounded-xl p-3.5 border text-sm sm:text-base leading-relaxed"></div>
+
+            <!-- Next Dossier Button -->
+            <button
+              id="nextDossierBtn"
+              type="button"
+              class="hidden w-full brass-btn py-2.5 px-4 rounded-xl font-display text-xs sm:text-sm font-bold uppercase tracking-wider min-h-[44px]"
+            >
+              Advance to Next Dossier →
+            </button>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- VIEW 2: QUATTRO MANI SORTITION & CARTEL SIMULATOR -->
+    <section id="sortitionView" class="hidden space-y-4">
+      <div class="parchment-sheet p-4 sm:p-6 space-y-5">
+        <div class="border-b border-[#9c7438]/30 pb-3">
+          <span class="wax-badge">Mechanism Design Lab</span>
+          <h2 class="font-display text-lg sm:text-2xl font-extrabold text-[#23160f] mt-1">
+            <em>Quattro Mani</em> Sortition &amp; Cartel-Resistance Simulator
+          </h2>
+          <p class="text-sm sm:text-base text-[#463626] mt-1 leading-relaxed">
+            Venice drew <strong>60 patricians</strong> from two primary <em>capelli</em> urns (30 gold balls each), narrowed them via a third urn (<strong>36 gold, 24 silver</strong>) to <strong>36 nominators</strong>, and split them into <strong>four independent committees (<em>quattro mani</em>) of 9</strong>. Test how random sortition suppresses a coordinated <em>broglio</em> bloc compared to an unbuffered plurality vote—and see why cartelists turned to <em>pugni di balote</em> and <em>sguizari</em>.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- Controls -->
+          <div class="lg:col-span-5 space-y-4 bg-[#fffaf0]/80 p-4 rounded-xl border border-[#9c7438]/30">
+            <div>
+              <div class="flex justify-between items-center mb-1.5">
+                <label for="cartelSlider" class="font-display text-xs sm:text-sm font-bold uppercase tracking-wider text-[#261811]">
+                  Broglio Cartel Share
+                </label>
+                <span id="cartelShareLabel" class="font-mono-ledger text-sm font-bold text-[#8b1e24]">25%</span>
+              </div>
+              <input
+                id="cartelSlider"
+                type="range"
+                min="10"
+                max="40"
+                step="5"
+                value="25"
+                class="venetian-slider"
+              />
+              <div class="flex justify-between font-mono-ledger text-xs text-[#6b5642] mt-1">
+                <span>10%</span>
+                <span>20%</span>
+                <span>25%</span>
+                <span>30%</span>
+                <span>40%</span>
+              </div>
+            </div>
+
+            <div>
+              <span class="block font-display text-xs sm:text-sm font-bold uppercase tracking-wider text-[#261811] mb-1.5">
+                Maggior Consiglio Attendance (N)
+              </span>
+              <div class="grid grid-cols-2 gap-2">
+                <button
+                  id="quorum1000Btn"
+                  type="button"
+                  class="crimson-seal-btn py-2 px-3 rounded-lg font-mono-ledger text-xs sm:text-sm font-semibold min-h-[40px]"
+                >
+                  N = 1,000 (Baseline)
+                </button>
+                <button
+                  id="quorum1200Btn"
+                  type="button"
+                  class="brass-btn py-2 px-3 rounded-lg font-mono-ledger text-xs sm:text-sm font-semibold min-h-[40px]"
+                >
+                  N = 1,200 (Quorum)
+                </button>
+              </div>
+            </div>
+
+            <div class="pt-1">
+              <button
+                id="runMonteCarloBtn"
+                type="button"
+                class="w-full crimson-seal-btn py-2.5 px-4 rounded-xl font-display text-xs sm:text-sm font-bold uppercase tracking-wider min-h-[42px]"
+              >
+                🎲 Re-Run 5,000-Trial Sortition Simulation
+              </button>
+            </div>
+
+            <div class="text-xs sm:text-sm text-[#4a3928] bg-[#f4ebd9] p-3 rounded-lg border border-[#b88b2a]/35 leading-relaxed">
+              <strong>Expected Cartel Seats in 36 Nominators:</strong>
+              <span id="expectedNominators" class="font-mono-ledger font-bold text-[#23160f]">9.00</span>
+              (out of <span id="cartelCountLabel" class="font-mono-ledger font-bold">250</span> cartel patricians). Majority of the 36-member nominating pool requires <strong>&ge;19 of 36</strong>.
+            </div>
+          </div>
+
+          <!-- Results & Visual Bars -->
+          <div class="lg:col-span-7 space-y-3.5 bg-[#fffdf8] p-4 rounded-xl border border-[#9c7438]/30">
+            <h3 class="font-display text-sm sm:text-base font-bold uppercase tracking-wider text-[#2b2d42]">
+              Cartel Capture Probabilities
+            </h3>
+
+            <!-- Metric 1: Unbuffered Majority / Bloc Advantage -->
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs sm:text-sm font-semibold">
+                <span>Unbuffered Bloc Advantage (Cartel &ge;50% Threshold)</span>
+                <span id="unbufferedProbText" class="font-mono-ledger text-[#57493a]">0.00%</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-[#ece0c8] overflow-hidden">
+                <div id="unbufferedBar" class="h-full bg-[#7a6855] transition-all duration-300" style="width: 0%;"></div>
+              </div>
+            </div>
+
+            <!-- Metric 2: Exact Hypergeometric P(>=19 of 36 Nominators) -->
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs sm:text-sm font-semibold">
+                <span>Exact Hypergeometric P(&ge;19 / 36 Cartel Nominators)</span>
+                <span id="hypergeomProbText" class="font-mono-ledger font-bold text-[#8b1e24]">0.0248%</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-[#ece0c8] overflow-hidden">
+                <div id="hypergeomBar" class="h-full bg-[#8b1e24] transition-all duration-300" style="width: 0.25%;"></div>
+              </div>
+            </div>
+
+            <!-- Metric 3: Monte Carlo P(>=5/9 in Any Single Mano) -->
+            <div class="space-y-1">
+              <div class="flex justify-between text-xs sm:text-sm font-semibold">
+                <span>Simulated P(&ge;5 / 9 Cartel Members in Any 1 Mano)</span>
+                <span id="manoProbText" class="font-mono-ledger font-bold text-[#1f5e53]">17.3%</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-[#ece0c8] overflow-hidden">
+                <div id="manoBar" class="h-full bg-[#1f5e53] transition-all duration-300" style="width: 17.3%;"></div>
+              </div>
+            </div>
+
+            <div id="sortitionInsight" class="mt-3 p-3.5 rounded-xl bg-[#f7efe0] border border-[#b88b2a]/40 text-sm sm:text-base text-[#241810] leading-relaxed"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer Disclaimer -->
+    <footer class="text-center text-xs sm:text-sm text-[#e8d8b9]/85 py-1 px-2">
+      Educational historical-forensics game based on Marin Sanudo's <em>I Diarii</em> (Vols. XXIV–XXVIII) &amp; Venetian institutional records. For educational &amp; research use only.
+    </footer>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. WEB AUDIO SOUND ENGINE (Zero external audio files; safe fallback)
+    // =========================================================================
+    const SoundEngine = (() => {
+      let ctx = null;
+      let enabled = true;
+
+      function ensureContext() {
+        if (!enabled) return null;
+        if (!ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) {
+            ctx = new AudioCtx();
+          }
+        }
+        if (ctx && ctx.state === "suspended") {
+          ctx.resume().catch(() => {});
+        }
+        return ctx;
+      }
+
+      function playTone(freq, duration = 0.14, type = "triangle", gainPeak = 0.12, delay = 0) {
+        const c = ensureContext();
+        if (!c) return;
+        const now = c.currentTime + delay;
+        const osc = c.createOscillator();
+        const gain = c.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(gainPeak, now + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        osc.connect(gain);
+        gain.connect(c.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      }
+
+      return {
+        toggle() {
+          enabled = !enabled;
+          if (enabled) {
+            ensureContext();
+            this.click();
+          }
+          return enabled;
+        },
+        isEnabled() {
+          return enabled;
+        },
+        click() {
+          playTone(520, 0.06, "triangle", 0.07, 0);
+        },
+        clue() {
+          playTone(660, 0.08, "sine", 0.08, 0);
+          playTone(880, 0.11, "sine", 0.07, 0.06);
+        },
+        correct() {
+          playTone(440, 0.12, "triangle", 0.11, 0);
+          playTone(554.37, 0.12, "triangle", 0.11, 0.09);
+          playTone(659.25, 0.22, "triangle", 0.12, 0.18);
+        },
+        wrong() {
+          playTone(233.08, 0.18, "sawtooth", 0.09, 0);
+          playTone(185.0, 0.24, "sawtooth", 0.09, 0.14);
+        },
+        fanfare(won) {
+          if (won) {
+            [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
+              playTone(f, 0.2, "triangle", 0.12, idx * 0.11);
+            });
+          } else {
+            [349.23, 311.13, 261.63].forEach((f, idx) => {
+              playTone(f, 0.24, "sawtooth", 0.08, idx * 0.15);
+            });
+          }
+        }
+      };
+    })();
+
+    // =========================================================================
+    // 2. HISTORICAL DOSSIERS (1517–1520)
+    // =========================================================================
+    const DOSSIERS = [
+      {
+        id: "DOS-01",
+        date: "12–14 Sept 1517",
+        stageLabel: "Founding & Statute",
+        title: "Creating the Censori: 100-Ducat Salary, 1-Year Term & Quorum Rules",
+        narrative:
+          "After Bernardo Donado, Luca Trono, and Andrea Trivisano's rival proposal to strip inquisitorial powers fails in Pregadi (72–7–7 vs. 99 de parte), the Maggior Consiglio ratifies the Foscari decree on 13 September 1517 (810–461–10) and elects Marco Foscari and Gasparo Malipiero the next day. A patrician elected Censor petitions to excuse himself without a 1,200-quorum supermajority.",
+        clues: [
+          {
+            id: "c1-1",
+            label: "Statute: Term & Salary",
+            summary: "1-year term, no contumatia, 100 gold ducats/year salary.",
+            detail:
+              "Each Censor serves a 1-year term (immediately re-eligible without contumatia) with a 100-gold-ducat annual salary (pro-rated if under a year and protected from reductions), plus a notary (5% of fines) and two fanti (2 ducats/month + 2% of fines)."
+          },
+          {
+            id: "c1-2",
+            label: "Statute: Refusal & Quorum",
+            summary: "1,000-ducat refusal fine; excuse requires 5/6 of >=1,200 quorum.",
+            detail:
+              "Refusing office carries a 1,000-ducat penalty; an excuse is valid only by a 5/6 vote in a Maggior Consiglio session meeting the high-threshold quorum (1,200+ patricians)."
+          },
+          {
+            id: "c1-3",
+            label: "Inquisition Threshold",
+            summary: ">=20 voting Pregadi examined before & after; 2 trustworthy witnesses.",
+            detail:
+              "Censori examine at least 20 voting senators under oath at least 8 days before ordinary elections and 20 more afterward; conviction requires two trustworthy, non-suspect witnesses."
+          }
+        ],
+        question: "How should you rule on the patrician's informal excuse petition before the Council?",
+        options: [
+          {
+            id: "A",
+            text: "Reject the excuse: a 1,000-ducat fine and a 5/6 vote under a >=1,200 Maggior Consiglio quorum govern refusal.",
+            correct: true,
+            mandateDelta: 8,
+            trustDelta: 8,
+            rationale:
+              "Correct. The 1517 charter pairs a 1-year term and 100-ducat stipend with a strict 1,000-ducat refusal bar and a 5/6 excuse vote at >=1,200 attendance to prevent evasion of anti-broglio duty."
+          },
+          {
+            id: "B",
+            text: "Grant an automatic waiver because the Censori serve for 16 months without pay.",
+            correct: false,
+            mandateDelta: -10,
+            trustDelta: -10,
+            rationale:
+              "Incorrect. The verified statute sets a 1-year term with a 100-gold-ducat salary and a 1,000-ducat refusal fine—not a 16-month unpaid term."
+          },
+          {
+            id: "C",
+            text: "Allow a simple majority of 50 senators in Collegio to excuse the Censor.",
+            correct: false,
+            mandateDelta: -8,
+            trustDelta: -6,
+            rationale:
+              "Incorrect. Excusing a Censor requires a 5/6 vote in a Maggior Consiglio quorum of 1,200+, not a minor board vote."
+          }
+        ]
+      },
+      {
+        id: "DOS-02",
+        date: "24–25 Oct 1517",
+        stageLabel: "Jurisdictional Extension",
+        title: "Extending Censori Oversight into the Maggior Consiglio",
+        narrative:
+          "Initially focused on Pregadi canvassing and oaths, the Censori seek explicit authority over elections in the full Maggior Consiglio and a fixed seat by the renga. Secondary accounts sometimes misdate this extension to 8 October, but Sanudo's Diarii record the decisive October ratification votes.",
+        clues: [
+          {
+            id: "c2-1",
+            label: "Pregadi & Maggior Consiglio Tallies",
+            summary: "Pregadi 149–32; Maggior Consiglio 988–224–25.",
+            detail:
+              "Passed 149–32 in Pregadi and ratified 988–224–25 in the Maggior Consiglio across 24–25 October 1517—extending Censori scrutiny to Great Council elections and placing them on the right bench by the renga."
+          },
+          {
+            id: "c2-2",
+            label: "Broglio Beyond the Senate",
+            summary: "Courtyard pregierie and slates spanned Great Council ballots.",
+            detail:
+              "Solicitations (pregierie), pre-ballot oaths, and post-ballot oath-taking were not confined to Pregadi; extending inquiry power to Maggior Consiglio elections closed a major forum gap."
+          },
+          {
+            id: "c2-3",
+            label: "Date Audit Note",
+            summary: "24–25 Oct 1517 verified (correcting 8 Oct secondary slip).",
+            detail:
+              "Auditors must anchor the Great Council extension to 24–25 October 1517 rather than repeating the 8 October misattribution."
+          }
+        ],
+        question: "What is your forensic ruling on extending Censori jurisdiction to the Maggior Consiglio?",
+        options: [
+          {
+            id: "A",
+            text: "Record the 24–25 Oct 1517 extension (988–224–25 in Maggior Consiglio) as valid authority over Great Council broglio.",
+            correct: true,
+            mandateDelta: 8,
+            trustDelta: 7,
+            rationale:
+              "Correct. The 24–25 October 1517 ratification (149–32 in Pregadi; 988–224–25 in Maggior Consiglio) formally brought Great Council elections within Censori reach."
+          },
+          {
+            id: "B",
+            text: "Reject Censori reach into the Maggior Consiglio because they are strictly a Pregadi committee.",
+            correct: false,
+            mandateDelta: -10,
+            trustDelta: -8,
+            rationale:
+              "Incorrect. The October 1517 Great Council vote (988–224–25) explicitly extended Censori jurisdiction to Maggior Consiglio elections."
+          },
+          {
+            id: "C",
+            text: "Void the extension because fewer than 500 patricians voted in the Maggior Consiglio.",
+            correct: false,
+            mandateDelta: -8,
+            trustDelta: -10,
+            rationale:
+              "Incorrect. Over 1,230 ballots were cast (988–224–25), well above the 1,200 high-threshold quorum."
+          }
+        ]
+      },
+      {
+        id: "DOS-03",
+        date: "27 Oct 1517 & 11 Nov 1519",
+        stageLabel: "Ballot & Floor Control",
+        title: "Pugni di Balote, Castelari & Sguizari on the Council Floor",
+        narrative:
+          "Even with secret bossoli urns and sortition, sharp operators test physical loopholes: grabbing handfuls of ballot balls (pugni di balote), clustering balls (castelari) in the capelli, or packing floor aisles with retainers/sguizari to pressure voters and crowd the ballot boxes.",
+        clues: [
+          {
+            id: "c3-1",
+            label: "27 Oct 1517 Capello Report",
+            summary: "Pugni di balote & castelari undermine single-ballot integrity.",
+            detail:
+              "Sanudo records scrutiny of handfuls of balls (pugni di balote) and clustered ballot balls (castelari) around the capelli urns—a physical attack on one-patrician, one-ballot counting."
+          },
+          {
+            id: "c3-2",
+            label: "11 Nov 1519 Sguizari Order",
+            summary: "Floor discipline against sguizari and crowd intimidation.",
+            detail:
+              "On 11 November 1519, floor control measures target sguizari and unauthorized presence/pressure near voting lanes so ballots are cast freely."
+          },
+          {
+            id: "c3-3",
+            label: "Bossoli & Staircase Guards",
+            summary: "Baffled urns + fanti on stairs police physical access.",
+            detail:
+              "While baffled bossoli hide aye/nay chamber entry, physical crowding and multi-ball palming require strict floor marshals and fanti discipline."
+          }
+        ],
+        question: "How do you counter pugni di balote, castelari, and sguizari floor crowding?",
+        options: [
+          {
+            id: "A",
+            text: "Enforce strict ballot-box custody, ban multi-ball handfuls/clustering, and clear sguizari from voting lanes.",
+            correct: true,
+            mandateDelta: 8,
+            trustDelta: 8,
+            rationale:
+              "Correct. Physical ballot-box integrity and floor order against sguizari are essential complements to sortition and baffled bossoli."
+          },
+          {
+            id: "B",
+            text: "Permit sguizari to escort voters to the bossoli to speed up ballot distribution.",
+            correct: false,
+            mandateDelta: -10,
+            trustDelta: -12,
+            rationale:
+              "Incorrect. Allowing sguizari near voting lanes invites intimidation and compromises ballot independence."
+          },
+          {
+            id: "C",
+            text: "Count every ball dropped in a pugni di balote handful as a separate valid vote.",
+            correct: false,
+            mandateDelta: -12,
+            trustDelta: -10,
+            rationale:
+              "Incorrect. Counting multi-ball handfuls rewards ballot-stuffing and destroys electoral legitimacy."
+          }
+        ]
+      },
+      {
+        id: "DOS-04",
+        date: "Dec 1517 – Sept 1518",
+        stageLabel: "Early & Canal Dockets",
+        title: "Nicolò Michiel & The Da Canal / Trivixan Enforcement Docket",
+        narrative:
+          "Early enforcement tests whether the Censori can sanction entrenched patricians—beginning with Nicolò Michiel (17 Dec 1517) and culminating in the high-profile 29 September 1518 docket involving Hironimo da Canal, Francesco da Canal, and Daniel Trivixan.",
+        clues: [
+          {
+            id: "c4-1",
+            label: "Nicolò Michiel (17 Dec 1517)",
+            summary: "Early Censori enforcement case in the first autumn of reform.",
+            detail:
+              "Nicolò Michiel appears in the December 1517 enforcement record as an early test of whether the newly created Censori could bring specific broglio/electoral charges to formal action."
+          },
+          {
+            id: "c4-2",
+            label: "Da Canal & Trivixan (29 Sept 1518)",
+            summary: "Hironimo da Canal, Francesco da Canal & Daniel Trivixan.",
+            detail:
+              "On 29 September 1518, Sanudo's Diarii record proceedings involving Hironimo da Canal, Francesco da Canal, and Daniel Trivixan—showing active prosecution across prominent patrician names."
+          },
+          {
+            id: "c4-3",
+            label: "Witness & Chancery Rules (1518)",
+            summary: "20-senator inquisitions + 2 credible witnesses standard.",
+            detail:
+              "Sustaining charges requires disciplined witness testimony and procedural regularity so defendants cannot overturn rulings on technicalities."
+          }
+        ],
+        question: "What is the proper audit standard for the Michiel and Da Canal / Trivixan dockets?",
+        options: [
+          {
+            id: "A",
+            text: "Prosecute substantiated broglio/electoral offenses strictly on sworn testimony and statutory penalty tiers.",
+            correct: true,
+            mandateDelta: 7,
+            trustDelta: 8,
+            rationale:
+              "Correct. Applying statutory sanctions evenly to named patricians like Michiel, the da Canals, and Trivixan builds deterrence and institutional credibility."
+          },
+          {
+            id: "B",
+            text: "Drop all charges against named patricians to avoid aristocratic backlash in the Senate.",
+            correct: false,
+            mandateDelta: -12,
+            trustDelta: -10,
+            rationale:
+              "Incorrect. Selective immunity for well-connected patricians would render the Censori toothless."
+          },
+          {
+            id: "C",
+            text: "Impose lifetime exile without witnesses whenever a rumor circulates in the brolo.",
+            correct: false,
+            mandateDelta: -8,
+            trustDelta: -12,
+            rationale:
+              "Incorrect. Unverified rumor without witness standards undermines procedural fairness and Council trust."
+          }
+        ]
+      },
+      {
+        id: "DOS-05",
+        date: "Oct – Nov 1519",
+        stageLabel: "Bragadin & Minio Dockets",
+        title: "Piero Bragadin (13 Oct 1519) & Gasparo Minio (20 Nov 1519)",
+        narrative:
+          "In autumn 1519, the Censori confront fresh enforcement dockets—Piero Bragadin on 13 October 1519 and Gasparo Minio on 20 November 1519—alongside mid-term Censor replacements (Erizo, Mudazo, Renier) as faction resistance sharpens.",
+        clues: [
+          {
+            id: "c5-1",
+            label: "Piero Bragadin (13 Oct 1519)",
+            summary: "Autumn 1519 enforcement docket recorded by Sanudo.",
+            detail:
+              "Piero Bragadin's 13 October 1519 case illustrates ongoing Censori enforcement pressure two years after the magistracy's founding."
+          },
+          {
+            id: "c5-2",
+            label: "Gasparo Minio (20 Nov 1519)",
+            summary: "November 1519 enforcement case amid heightened tension.",
+            detail:
+              "Gasparo Minio's 20 November 1519 proceeding coincides with late-1519 anti-corruption escalations in Venice's governing councils."
+          },
+          {
+            id: "c5-3",
+            label: "Mid-Term Roster Continuity",
+            summary: "Erizo, Mudazo & Renier replacements keep the office active.",
+            detail:
+              "Mid-term replacements (Erizo, Mudazo, Renier) maintain continuity of Censori oversight despite intense political pushback."
+          }
+        ],
+        question: "How should you handle the Bragadin (13 Oct 1519) and Minio (20 Nov 1519) dockets?",
+        options: [
+          {
+            id: "A",
+            text: "Maintain continuous, documented docket adjudication with clear penalty/sanction logging in Sanudo's register.",
+            correct: true,
+            mandateDelta: 7,
+            trustDelta: 7,
+            rationale:
+              "Correct. Consistent documentation across the Bragadin and Minio cases preserves evidentiary rigor amid political pressure."
+          },
+          {
+            id: "B",
+            text: "Suspend all autumn 1519 dockets until a new board of Censori is elected.",
+            correct: false,
+            mandateDelta: -10,
+            trustDelta: -8,
+            rationale:
+              "Incorrect. Halting dockets during active cases weakens deterrence and invites delay tactics."
+          },
+          {
+            id: "C",
+            text: "Merge Bragadin and Minio into a single unverified penalty without individual findings.",
+            correct: false,
+            mandateDelta: -7,
+            trustDelta: -9,
+            rationale:
+              "Incorrect. Each accused patrician's conduct and evidence must be evaluated on its own record."
+          }
+        ]
+      },
+      {
+        id: "DOS-06",
+        date: "26–27 Nov 1519",
+        stageLabel: "Council of Ten Bounties",
+        title: "The 1,000-Ducat Bounty & Perpetual-Exile Crackdown",
+        narrative:
+          "On 26–27 November 1519, the Council of Ten escalates anti-vote-buying enforcement with severe penalties—including perpetual exile and a 1,000-ducat whistleblower bounty—to crack open secret broglio payoffs.",
+        clues: [
+          {
+            id: "c6-1",
+            label: "1,000-Ducat Whistleblower Bounty",
+            summary: "High-stakes financial incentive to expose vote-buying.",
+            detail:
+              "A 1,000-ducat bounty dramatically raises the payout for insiders who break silence on illicit electoral bargains, while requiring screening against false or malicious accusations."
+          },
+          {
+            id: "c6-2",
+            label: "Perpetual Exile Sanction",
+            summary: "Severe banishment for vote-buying collusion.",
+            detail:
+              "Perpetual exile targets core vote-buying brokers whose coordinated canvassing corrupts office allocation."
+          },
+          {
+            id: "c6-3",
+            label: "Ten vs. Censori Coordination",
+            summary: "High deterrence paired with overlapping council turf.",
+            detail:
+              "While the Ten's coercive weight bolsters anti-bribery deterrence, overlapping authority between the Ten, Avogadori, and Censori creates jurisdictional friction."
+          }
+        ],
+        question: "How do you integrate the 26–27 Nov 1519 Council of Ten 1,000-ducat bounty into your audit?",
+        options: [
+          {
+            id: "A",
+            text: "Welcome the deterrence boost while corroborating bounty-driven tips with independent evidence before sanctioning.",
+            correct: true,
+            mandateDelta: 8,
+            trustDelta: 7,
+            rationale:
+              "Correct. Large bounties uncover hidden deals, but corroboration prevents false tips or extortion from distorting verdicts."
+          },
+          {
+            id: "B",
+            text: "Pay out the 1,000-ducat bounty automatically on any unsigned note without corroboration.",
+            correct: false,
+            mandateDelta: -8,
+            trustDelta: -11,
+            rationale:
+              "Incorrect. Uncorroborated bounty claims invite fabrication and abuse."
+          },
+          {
+            id: "C",
+            text: "Refuse Council of Ten anti-bribery decrees as automatically invalid.",
+            correct: false,
+            mandateDelta: -9,
+            trustDelta: -8,
+            rationale:
+              "Incorrect. The Council of Ten's 26–27 Nov 1519 decrees were major anti-vote-buying measures in the 1519 record."
+          }
+        ]
+      },
+      {
+        id: "DOS-07",
+        date: "February 1520",
+        stageLabel: "Pardon Reversal (11–5)",
+        title: "The Council of Ten's 11–5 Pardon Reversal",
+        narrative:
+          "In February 1520, a pardon move involving Prioli, Mudazo, and Malipiero comes before the Council of Ten—and is reversed 11–5. Faction allies try to treat pardons as routine, threatening the 1517 anti-pardon lock.",
+        clues: [
+          {
+            id: "c7-1",
+            label: "11–5 Reversal Vote",
+            summary: "Council of Ten votes 11–5 to reverse the pardon.",
+            detail:
+              "The 11–5 vote in February 1520 reverses the pardon of Prioli, Mudazo, and Malipiero, demonstrating that hardliners inside the Ten were still willing to back anti-corruption discipline."
+          },
+          {
+            id: "c7-2",
+            label: "Anti-Pardon Principle",
+            summary: "Easy pardons erode fines and bans.",
+            detail:
+              "If offenders can quickly secure pardons after broglio convictions, statutory fines and office bans lose their bite."
+          },
+          {
+            id: "c7-3",
+            label: "Pre-March 1520 Momentum",
+            summary: "Sets the stage for the showdown over the Censori's survival.",
+            detail:
+              "Opponents of strict broglio enforcement press harder in the weeks following February 1520 to curb or abolish the Censori."
+          }
+        ],
+        question: "How do you record the February 1520 11–5 pardon reversal in your audit log?",
+        options: [
+          {
+            id: "A",
+            text: "Log the 11–5 reversal as a vital anti-collusion precedent reinforcing accountability over backroom pardons.",
+            correct: true,
+            mandateDelta: 8,
+            trustDelta: 8,
+            rationale:
+              "Correct. The 11–5 vote reversed the pardon of Prioli, Mudazo, and Malipiero and upheld enforcement discipline."
+          },
+          {
+            id: "B",
+            text: "Treat the 11–5 vote as a unanimous pardon granting full immunity to all accused.",
+            correct: false,
+            mandateDelta: -10,
+            trustDelta: -8,
+            rationale:
+              "Incorrect. The 11–5 vote reversed the pardon rather than confirming it."
+          },
+          {
+            id: "C",
+            text: "Omit the vote because the Council of Ten never acted on pardons in 1520.",
+            correct: false,
+            mandateDelta: -8,
+            trustDelta: -9,
+            rationale:
+              "Incorrect. The February 1520 11–5 pardon reversal is a key turning point in the 1520 record."
+          }
+        ]
+      },
+      {
+        id: "DOS-08",
+        date: "30 March 1520",
+        stageLabel: "Senate Survival Vote",
+        title: "The 30 March 1520 Pregadi Showdown: 104–95 Survival",
+        narrative:
+          "On 30 March 1520, the Censori face an existential test in Pregadi: Antonio Tron moves to abolish the magistracy (49 votes), Zuan Antonio Memo moves to defund/cut it (95 votes), and Francesco Foscari moves to preserve the Censori with full salary (104 votes).",
+        clues: [
+          {
+            id: "c8-1",
+            label: "Three Competing Motions",
+            summary: "Foscari (104) vs. Memo (95) vs. Tron (49).",
+            detail:
+              "In the 30 March 1520 Pregadi ballot, Foscari's preservation motion leads with 104 votes against Memo's 95 and Tron's 49 abolition motion."
+          },
+          {
+            id: "c8-2",
+            label: "Why Opponents Targeted Funding & Abolition",
+            summary: "Starving salary/staff or abolishing the office neutralizes oversight.",
+            detail:
+              "Critics of strict broglio policing sought either outright abolition (Tron) or salary/resource constriction (Memo) to weaken the Censori."
+          },
+          {
+            id: "c8-3",
+            label: "Survival Through Institutional Backing",
+            summary: "104–95 margin preserves the Censori's mandate.",
+            detail:
+              "Holding the 104–95 edge keeps the Censori alive as a dedicated anti-broglio watchdog through the end of the 1517–1520 arc."
+          }
+        ],
+        question: "On 30 March 1520, how do you defend the Censori's mandate before Pregadi?",
+        options: [
+          {
+            id: "A",
+            text: "Back Foscari's preservation motion (104 vs. Memo's 95 and Tron's 49) to protect dedicated anti-broglio enforcement.",
+            correct: true,
+            mandateDelta: 12,
+            trustDelta: 10,
+            rationale:
+              "Correct. Foscari's 104-vote motion prevailed over Memo (95) and Tron (49), preserving the Censori's mandate and funding."
+          },
+          {
+            id: "B",
+            text: "Concede to Tron's abolition motion because 49 votes was the highest tally.",
+            correct: false,
+            mandateDelta: -25,
+            trustDelta: -15,
+            rationale:
+              "Incorrect. Tron's abolition motion drew 49 votes, trailing both Memo (95) and Foscari (104)."
+          },
+          {
+            id: "C",
+            text: "Accept Memo's 95-vote cut stripping the Censori's salary while keeping the title.",
+            correct: false,
+            mandateDelta: -18,
+            trustDelta: -12,
+            rationale:
+              "Incorrect. Memo's 95-vote motion trailed Foscari's 104 votes, and stripping funding cripples enforcement."
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 3. GAME STATE
+    // =========================================================================
+    const INITIAL_STATE = () => ({
+      activeView: "dossiers",
+      currentDossierIndex: 0,
+      inspectedClues: {}, // { [dossierId]: { [clueId]: true } }
+      selectedOption: null,
+      resolvedDossiers: {}, // { [dossierId]: { optionId, correct, mandateDelta, trustDelta, rationale } }
+      mandate: 75,
+      trust: 70,
+      correctCount: 0,
+      answeredCount: 0,
+      quorumN: 1000,
+      cartelPct: 25,
+      mcSeedBump: 0
+    });
+
+    let state = INITIAL_STATE();
+
+    // =========================================================================
+    // 4. TOAST & SHARE / COPY LINK HELPERS
+    // =========================================================================
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById("toastBox");
+      box.textContent = msg;
+      box.classList.remove("hidden");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add("hidden");
+      }, 3200);
+    }
+
+    function copyTextFallback(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast("Link copied to clipboard — ready to share!");
+      } catch (err) {
+        showToast("Copy link from address bar: " + text);
+      }
+      document.body.removeChild(ta);
+    }
+
+    async function handleShareLink() {
+      SoundEngine.click();
+      const shareUrl = window.location.href && window.location.href.startsWith("http")
+        ? window.location.href
+        : "https://github.com/venice-censori-1517-casebook";
+      const shareData = {
+        title: "THE CENSORI OF VENICE: Broglio & Ballot Audit (1517–1520)",
+        text: "Play 'THE CENSORI OF VENICE: Broglio & Ballot Audit (1517–1520)' — an electoral forensics & sortition game.",
+        url: shareUrl
+      };
+
+      if (navigator.share) {
+        try {
+          await navigator.share(shareData);
+          showToast("Shared successfully!");
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") {
+            showToast("Share cancelled.");
+            return;
+          }
+        }
+      }
+      copyTextFallback(shareUrl);
+    }
+
+    // =========================================================================
+    // 5. METERS, RENDERING & WIN/LOSS DEBRIEFING
+    // =========================================================================
+    function clamp(val, min, max) {
+      return Math.max(min, Math.min(max, val));
+    }
+
+    function updateMeters() {
+      state.mandate = clamp(state.mandate, 0, 100);
+      state.trust = clamp(state.trust, 0, 100);
+
+      document.getElementById("mandateValue").textContent = `${state.mandate}%`;
+      document.getElementById("mandateBar").style.width = `${state.mandate}%`;
+
+      document.getElementById("trustValue").textContent = `${state.trust}%`;
+      document.getElementById("trustBar").style.width = `${state.trust}%`;
+
+      const pct = state.answeredCount > 0 ? Math.round((state.correctCount / state.answeredCount) * 100) : null;
+      document.getElementById("accuracyValue").textContent =
+        pct !== null ? `${state.correctCount}/${state.answeredCount} (${pct}%)` : "0 / 0 (—)";
+      document.getElementById("accuracyBar").style.width = `${pct !== null ? pct : 0}%`;
+
+      const resolvedTotal = Object.keys(state.resolvedDossiers).length;
+      document.getElementById("docketProgressSub").textContent = `Dossiers resolved: ${resolvedTotal} of ${DOSSIERS.length}`;
+
+      checkEndConditions();
+    }
+
+    function checkEndConditions() {
+      const resolvedTotal = Object.keys(state.resolvedDossiers).length;
+      const banner = document.getElementById("debriefBanner");
+      const titleEl = document.getElementById("debriefTitle");
+      const kickerEl = document.getElementById("debriefKicker");
+      const summaryEl = document.getElementById("debriefSummary");
+      const statsEl = document.getElementById("debriefStats");
+      const lessonsEl = document.getElementById("debriefLessons");
+
+      const failedMandate = state.mandate <= 0;
+      const failedTrust = state.trust <= 0;
+      const completedAll = resolvedTotal === DOSSIERS.length;
+
+      if (!failedMandate && !failedTrust && !completedAll) {
+        banner.classList.add("hidden");
+        return;
+      }
+
+      const survived = !failedMandate && !failedTrust && state.mandate >= 40 && state.trust >= 35;
+      banner.classList.remove("hidden");
+
+      const accPct = state.answeredCount > 0 ? Math.round((state.correctCount / state.answeredCount) * 100) : 0;
+
+      if (survived) {
+        kickerEl.textContent = "Mandate Preserved • 30 March 1520";
+        titleEl.textContent = "Victory: The Censori Survive the 1520 Senate Test";
+        summaryEl.textContent =
+          "Through disciplined witness verification, floor control against pugni di balote and sguizari, and support for Foscari's 104-vote motion on 30 March 1520, you upheld anti-broglio accountability across Venice's governing councils.";
+        SoundEngine.fanfare(true);
+      } else {
+        kickerEl.textContent = failedMandate ? "Mandate Collapsed" : failedTrust ? "Trust Exhausted" : "Mandate Under Strain";
+        titleEl.textContent = failedMandate
+          ? "Defeat: The Censori's Mandate Collapsed Before 30 March 1520"
+          : failedTrust
+          ? "Defeat: Council Trust Eroded Amid Broglio & Procedural Friction"
+          : "Partial Mandate: The Censori Limp Past 1520 Under Heavy Pressure";
+        summaryEl.textContent =
+          "Faction resistance, procedural missteps, or uncorroborated actions weakened the Censori's standing in Pregadi and the Maggior Consiglio. Review the docket rulings and test the Quattro Mani sortition simulator, then play again.";
+        SoundEngine.fanfare(false);
+      }
+
+      statsEl.innerHTML = `
+        <div class="bg-[#fffaf0] p-2.5 rounded-xl border border-[#9c7438]/30">
+          <div class="text-xs uppercase font-bold text-[#5e1116]">Mandate</div>
+          <div class="font-mono-ledger text-lg font-bold text-[#23160f]">${state.mandate}%</div>
+        </div>
+        <div class="bg-[#fffaf0] p-2.5 rounded-xl border border-[#9c7438]/30">
+          <div class="text-xs uppercase font-bold text-[#1f5e53]">Council Trust</div>
+          <div class="font-mono-ledger text-lg font-bold text-[#23160f]">${state.trust}%</div>
+        </div>
+        <div class="bg-[#fffaf0] p-2.5 rounded-xl border border-[#9c7438]/30">
+          <div class="text-xs uppercase font-bold text-[#7a5614]">Audit Accuracy</div>
+          <div class="font-mono-ledger text-lg font-bold text-[#23160f]">${accPct}%</div>
+        </div>
+      `;
+
+      lessonsEl.innerHTML = `
+        <strong>Key Historical Takeaways (1517–1520):</strong>
+        <ul class="list-disc pl-5 mt-1 space-y-1">
+          <li><strong>12–14 Sept 1517:</strong> Founding decree (810–461–10 in Maggior Consiglio after 72–7–7 defeat of Donado/Trono/Trivisano) set a 1-year term, 100-ducat salary, and 1,000-ducat refusal bar.</li>
+          <li><strong>24–25 Oct 1517 &amp; 1518–1519 Dockets:</strong> Extended oversight to Maggior Consiglio (988–224–25), confronted <em>pugni di balote</em> / <em>sguizari</em>, and tracked Michiel, da Canal/Trivixan, Bragadin, and Minio alongside Nov 1519 Ten bounties.</li>
+          <li><strong>Feb &amp; 30 Mar 1520:</strong> Followed the Ten's 11–5 pardon reversal and Foscari's 104-vote survival motion against Memo (95) and Tron (49).</li>
+        </ul>
+      `;
+    }
+
+    function renderDossierPills() {
+      const container = document.getElementById("dossierPills");
+      container.innerHTML = "";
+
+      DOSSIERS.forEach((d, idx) => {
+        const isCurrent = idx === state.currentDossierIndex;
+        const resolved = state.resolvedDossiers[d.id];
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 flex items-center gap-1.5 min-h-[40px] transition ${
+          isCurrent
+            ? "crimson-seal-btn"
+            : "brass-btn"
+        }`;
+
+        let statusMark = "•";
+        if (resolved) {
+          statusMark = resolved.correct ? "✓" : "✕";
+        }
+        btn.innerHTML = `<span class="font-mono-ledger">${statusMark}</span><span>${d.date}</span>`;
+        btn.addEventListener("click", () => {
+          SoundEngine.click();
+          state.currentDossierIndex = idx;
+          state.selectedOption = resolved ? resolved.optionId : null;
+          renderDossier();
+        });
+        container.appendChild(btn);
+      });
+
+      document.getElementById("dossierCounterLabel").textContent =
+        `Dossier ${state.currentDossierIndex + 1} / ${DOSSIERS.length}`;
+    }
+
+    function renderDossier() {
+      renderDossierPills();
+      const d = DOSSIERS[state.currentDossierIndex];
+      const resolved = state.resolvedDossiers[d.id];
+
+      document.getElementById("dossierDateBadge").textContent = d.date;
+      document.getElementById("dossierStatusBadge").textContent = d.stageLabel;
+      document.getElementById("dossierTitle").textContent = d.title;
+      document.getElementById("dossierNarrative").textContent = d.narrative;
+      document.getElementById("dossierQuestion").textContent = d.question;
+
+      // Clues
+      const inspectedMap = state.inspectedClues[d.id] || {};
+      const inspectedCount = Object.keys(inspectedMap).length;
+      document.getElementById("clueInspectProgress").textContent =
+        `${inspectedCount}/${d.clues.length} Clues Examined`;
+
+      const clueList = document.getElementById("clueList");
+      const detailBox = document.getElementById("activeClueDetail");
+      clueList.innerHTML = "";
+      detailBox.textContent = "Select a ledger clue above to read the archival detail and audit significance.";
+
+      d.clues.forEach((clue) => {
+        const isInspected = !!inspectedMap[clue.id];
+        const card = document.createElement("button");
+        card.type = "button";
+        card.className = `w-full text-left p-2.5 sm:p-3 rounded-lg clue-chip flex items-start justify-between gap-2 min-h-[46px] ${
+          isInspected ? "inspected" : ""
+        }`;
+        card.innerHTML = `
+          <div>
+            <div class="font-display text-xs sm:text-sm font-bold text-[#23160f]">${clue.label}</div>
+            <div class="text-xs sm:text-sm text-[#4d3c2b] mt-0.5">${clue.summary}</div>
+          </div>
+          <span class="font-mono-ledger text-xs px-2 py-0.5 rounded bg-[#e8d8b9] text-[#3f2f1f] shrink-0">
+            ${isInspected ? "Read ✓" : "Inspect"}
+          </span>
+        `;
+        card.addEventListener("click", () => {
+          SoundEngine.clue();
+          state.inspectedClues[d.id] = { ...(state.inspectedClues[d.id] || {}), [clue.id]: true };
+          detailBox.innerHTML = `<strong>${clue.label}:</strong> ${clue.detail}`;
+          renderDossier();
+        });
+        clueList.appendChild(card);
+      });
+
+      // Options
+      const optionsContainer = document.getElementById("optionsContainer");
+      optionsContainer.innerHTML = "";
+
+      d.options.forEach((opt) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.disabled = !!resolved;
+        const isSelected = (resolved ? resolved.optionId : state.selectedOption) === opt.id;
+        btn.className = `w-full text-left p-3 rounded-xl option-card flex items-start gap-2.5 min-h-[48px] ${
+          isSelected ? "selected" : ""
+        }`;
+        btn.innerHTML = `
+          <span class="font-mono-ledger text-xs sm:text-sm font-bold px-2 py-0.5 rounded bg-[#2b2d42] text-[#fdf6e7] shrink-0 mt-0.5">
+            ${opt.id}
+          </span>
+          <span class="text-sm sm:text-base text-[#1e1812] leading-snug">${opt.text}</span>
+        `;
+        btn.addEventListener("click", () => {
+          if (resolved) return;
+          SoundEngine.click();
+          state.selectedOption = opt.id;
+          renderDossier();
+        });
+        optionsContainer.appendChild(btn);
+      });
+
+      const submitBtn = document.getElementById("submitRulingBtn");
+      const feedbackEl = document.getElementById("rulingFeedback");
+      const nextBtn = document.getElementById("nextDossierBtn");
+
+      if (resolved) {
+        submitBtn.classList.add("hidden");
+        feedbackEl.classList.remove("hidden");
+        feedbackEl.className = `rounded-xl p-3.5 border text-sm sm:text-base leading-relaxed ${
+          resolved.correct
+            ? "bg-[#e7f3ef] border-[#1f5e53] text-[#143d35]"
+            : "bg-[#fbeae8] border-[#8b1e24] text-[#5e1116]"
+        }`;
+        const mSign = resolved.mandateDelta >= 0 ? `+${resolved.mandateDelta}` : resolved.mandateDelta;
+        const tSign = resolved.trustDelta >= 0 ? `+${resolved.trustDelta}` : resolved.trustDelta;
+        feedbackEl.innerHTML = `
+          <div class="font-display font-bold uppercase text-xs sm:text-sm mb-1">
+            ${resolved.correct ? "✓ Sound Electoral Ruling" : "✕ Flawed Ruling"} • Mandate ${mSign}% / Trust ${tSign}%
+          </div>
+          <p>${resolved.rationale}</p>
+        `;
+
+        if (state.currentDossierIndex < DOSSIERS.length - 1) {
+          nextBtn.classList.remove("hidden");
+          nextBtn.textContent = "Advance to Next Dossier →";
+        } else {
+          nextBtn.classList.add("hidden");
+        }
+      } else {
+        submitBtn.classList.remove("hidden");
+        feedbackEl.classList.add("hidden");
+        nextBtn.classList.add("hidden");
+      }
+    }
+
+    function submitCurrentRuling() {
+      const d = DOSSIERS[state.currentDossierIndex];
+      if (state.resolvedDossiers[d.id]) return;
+
+      if (!state.selectedOption) {
+        SoundEngine.wrong();
+        showToast("Choose a ruling option (A, B, or C) before sealing your decision.");
+        return;
+      }
+
+      const chosen = d.options.find((o) => o.id === state.selectedOption);
+      if (!chosen) return;
+
+      state.answeredCount += 1;
+      if (chosen.correct) {
+        state.correctCount += 1;
+        SoundEngine.correct();
+      } else {
+        SoundEngine.wrong();
+      }
+
+      state.mandate = clamp(state.mandate + chosen.mandateDelta, 0, 100);
+      state.trust = clamp(state.trust + chosen.trustDelta, 0, 100);
+
+      state.resolvedDossiers[d.id] = {
+        optionId: chosen.id,
+        correct: chosen.correct,
+        mandateDelta: chosen.mandateDelta,
+        trustDelta: chosen.trustDelta,
+        rationale: chosen.rationale
+      };
+
+      updateMeters();
+      renderDossier();
+    }
+
+    // =========================================================================
+    // 6. QUATTRO MANI SORTITION & CARTEL SIMULATOR
+    // =========================================================================
+    // Log-gamma helper for exact hypergeometric calculation
+    function logGamma(z) {
+      const c = [
+        76.18009172947146,
+        -86.50532032941677,
+        24.01409824083091,
+        -1.231739572450155,
+        0.1208650973866179e-2,
+        -0.5395239384953e-5
+      ];
+      let x = z;
+      let y = z;
+      let tmp = x + 5.5;
+      tmp -= (x + 0.5) * Math.log(tmp);
+      let ser = 1.000000000190015;
+      for (let j = 0; j < 6; j++) {
+        ser += c[j] / ++y;
+      }
+      return -tmp + Math.log((2.5066282746310005 * ser) / x);
+    }
+
+    function logComb(n, k) {
+      if (k < 0 || k > n) return -Infinity;
+      return logGamma(n + 1) - logGamma(k + 1) - logGamma(n - k + 1);
+    }
+
+    function hypergeomPmf(N, K, n, x) {
+      if (x < Math.max(0, n - (N - K)) || x > Math.min(n, K)) return 0;
+      const logP = logComb(K, x) + logComb(N - K, n - x) - logComb(N, n);
+      return Math.exp(logP);
+    }
+
+    function exactHypergeomAtLeast(N, K, n, minX) {
+      let prob = 0;
+      const upper = Math.min(n, K);
+      for (let x = minX; x <= upper; x++) {
+        prob += hypergeomPmf(N, K, n, x);
+      }
+      return clamp(prob, 0, 1);
+    }
+
+    // Deterministic seeded PRNG for reproducible simulation runs
+    function mulberry32(seed) {
+      let a = seed >>> 0;
+      return function () {
+        a |= 0;
+        a = (a + 0x6d2b79f5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function simulateManoCapture(N, K, cartelShare, trials = 5000, seedBump = 0) {
+      // Simulate drawing 36 nominators without replacement from N (K cartel members),
+      // then partitioning into 4 'mani' of 9 each and checking if any mano has >=5 cartel members.
+      const rng = mulberry32(151700 + Math.round(cartelShare * 1000) + N + seedBump * 97);
+      let anyMano5Plus = 0;
+
+      for (let t = 0; t < trials; t++) {
+        // Draw 36 without replacement using partial Fisher-Yates on index set or sequential hypergeometric draw
+        let remN = N;
+        let remK = K;
+        const drawn = [];
+        for (let i = 0; i < 36; i++) {
+          const pCartel = remK / remN;
+          const isCartel = rng() < pCartel ? 1 : 0;
+          drawn.push(isCartel);
+          remN -= 1;
+          remK -= isCartel;
+        }
+
+        // Shuffle the 36 drawn nominators before splitting into 4 mani of 9
+        for (let i = 35; i > 0; i--) {
+          const j = Math.floor(rng() * (i + 1));
+          const tmp = drawn[i];
+          drawn[i] = drawn[j];
+          drawn[j] = tmp;
+        }
+
+        let hitMano = false;
+        for (let m = 0; m < 4; m++) {
+          let count = 0;
+          for (let k = 0; k < 9; k++) {
+            count += drawn[m * 9 + k];
+          }
+          if (count >= 5) {
+            hitMano = true;
+            break;
+          }
+        }
+        if (hitMano) anyMano5Plus += 1;
+      }
+
+      return anyMano5Plus / trials;
+    }
+
+    function updateSortitionSimulator() {
+      const share = state.cartelPct / 100;
+      const N = state.quorumN;
+      const K = Math.round(N * share);
+      const expected36 = (36 * share).toFixed(2);
+
+      const p19of36 = exactHypergeomAtLeast(N, K, 36, 19);
+      const pMano5 = simulateManoCapture(N, K, share, 5000, state.mcSeedBump);
+      const unbufferedAdvantage = state.cartelPct >= 50 ? 100 : 0;
+
+      document.getElementById("cartelShareLabel").textContent = `${state.cartelPct}%`;
+      document.getElementById("cartelCountLabel").textContent = K.toLocaleString();
+      document.getElementById("expectedNominators").textContent = expected36;
+
+      document.getElementById("unbufferedProbText").textContent = `${unbufferedAdvantage.toFixed(1)}% (No >50% Bloc)`;
+      document.getElementById("unbufferedBar").style.width = `${unbufferedAdvantage}%`;
+
+      const hPctStr = p19of36 < 0.0001 && p19of36 > 0
+        ? `${(p19of36 * 100).toFixed(4)}%`
+        : `${(p19of36 * 100).toFixed(4)}%`;
+      document.getElementById("hypergeomProbText").textContent = hPctStr;
+      document.getElementById("hypergeomBar").style.width = `${Math.min(100, Math.max(p19of36 > 0 ? 1.5 : 0, p19of36 * 100 * 12))}%`;
+
+      const manoPct = pMano5 * 100;
+      document.getElementById("manoProbText").textContent = `${manoPct.toFixed(1)}%`;
+      document.getElementById("manoBar").style.width = `${Math.min(100, manoPct)}%`;
+
+      document.getElementById("sortitionInsight").innerHTML =
+        `At <strong>${state.cartelPct}% cartel share</strong> (<em>K</em> = ${K} of <em>N</em> = ${N.toLocaleString()}), a broglio faction averages <strong>${expected36}</strong> of the 36 nominators and faces only a <strong>${hPctStr}</strong> chance of seizing a 19+ nominator majority—yet has a <strong>${manoPct.toFixed(1)}%</strong> chance of reaching &ge;5/9 in at least one <em>mano</em>. That explains why sortition blunted outright slate capture while motivating <em>pugni di balote</em>, <em>sguizari</em>, and oath coercion.`;
+    }
+
+    // =========================================================================
+    // 7. VIEW SWITCHING, RESET & EVENT BINDINGS
+    // =========================================================================
+    function setActiveView(viewName) {
+      state.activeView = viewName;
+      const dossiersView = document.getElementById("dossiersView");
+      const sortitionView = document.getElementById("sortitionView");
+      const tabDossiers = document.getElementById("tabDossiersBtn");
+      const tabSortition = document.getElementById("tabSortitionBtn");
+
+      if (viewName === "dossiers") {
+        dossiersView.classList.remove("hidden");
+        sortitionView.classList.add("hidden");
+        tabDossiers.className = "flex-1 sm:flex-initial crimson-seal-btn px-4 py-2.5 rounded-xl font-display text-xs sm:text-sm font-bold tracking-wider uppercase min-h-[44px]";
+        tabSortition.className = "flex-1 sm:flex-initial brass-btn px-4 py-2.5 rounded-xl font-display text-xs sm:text-sm font-bold tracking-wider uppercase min-h-[44px]";
+      } else {
+        dossiersView.classList.add("hidden");
+        sortitionView.classList.remove("hidden");
+        tabSortition.className = "flex-1 sm:flex-initial crimson-seal-btn px-4 py-2.5 rounded-xl font-display text-xs sm:text-sm font-bold tracking-wider uppercase min-h-[44px]";
+        tabDossiers.className = "flex-1 sm:flex-initial brass-btn px-4 py-2.5 rounded-xl font-display text-xs sm:text-sm font-bold tracking-wider uppercase min-h-[44px]";
+        updateSortitionSimulator();
+      }
+    }
+
+    function resetGame() {
+      SoundEngine.click();
+      state = INITIAL_STATE();
+      document.getElementById("debriefBanner").classList.add("hidden");
+      setActiveView("dossiers");
+      updateMeters();
+      renderDossier();
+      updateSortitionSimulator();
+      showToast("Audit reset — ready for a fresh 1517–1520 investigation.");
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      // Top controls
+      document.getElementById("audioToggleBtn").addEventListener("click", () => {
+        const on = SoundEngine.toggle();
+        const btn = document.getElementById("audioToggleBtn");
+        btn.setAttribute("aria-pressed", String(on));
+        document.getElementById("audioIcon").textContent = on ? "🔊" : "🔇";
+        document.getElementById("audioLabel").textContent = on ? "Sound On" : "Muted";
+        showToast(on ? "Web Audio sound effects enabled." : "Sound effects muted.");
+      });
+
+      document.getElementById("shareLinkBtn").addEventListener("click", handleShareLink);
+      document.getElementById("resetGameBtn").addEventListener("click", resetGame);
+      document.getElementById("debriefReplayBtn").addEventListener("click", resetGame);
+
+      // Primary tabs
+      document.getElementById("tabDossiersBtn").addEventListener("click", () => {
+        SoundEngine.click();
+        setActiveView("dossiers");
+      });
+      document.getElementById("tabSortitionBtn").addEventListener("click", () => {
+        SoundEngine.click();
+        setActiveView("sortition");
+      });
+
+      // Archival note toggle
+      const archivalPanel = document.getElementById("archivalNotePanel");
+      document.getElementById("archivalNoteToggleBtn").addEventListener("click", () => {
+        SoundEngine.click();
+        archivalPanel.classList.toggle("hidden");
+      });
+      document.getElementById("closeArchivalNoteBtn").addEventListener("click", () => {
+        SoundEngine.click();
+        archivalPanel.classList.add("hidden");
+      });
+
+      // Dossier actions
+      document.getElementById("submitRulingBtn").addEventListener("click", submitCurrentRuling);
+      document.getElementById("nextDossierBtn").addEventListener("click", () => {
+        SoundEngine.click();
+        if (state.currentDossierIndex < DOSSIERS.length - 1) {
+          state.currentDossierIndex += 1;
+          const nextD = DOSSIERS[state.currentDossierIndex];
+          const prevRes = state.resolvedDossiers[nextD.id];
+          state.selectedOption = prevRes ? prevRes.optionId : null;
+          renderDossier();
+        }
+      });
+
+      // Sortition simulator controls
+      const cartelSlider = document.getElementById("cartelSlider");
+      cartelSlider.addEventListener("input", (e) => {
+        state.cartelPct = Number(e.target.value);
+        updateSortitionSimulator();
+      });
+
+      const q1000 = document.getElementById("quorum1000Btn");
+      const q1200 = document.getElementById("quorum1200Btn");
+      q1000.addEventListener("click", () => {
+        SoundEngine.click();
+        state.quorumN = 1000;
+        q1000.className = "crimson-seal-btn py-2 px-3 rounded-lg font-mono-ledger text-xs sm:text-sm font-semibold min-h-[40px]";
+        q1200.className = "brass-btn py-2 px-3 rounded-lg font-mono-ledger text-xs sm:text-sm font-semibold min-h-[40px]";
+        updateSortitionSimulator();
+      });
+      q1200.addEventListener("click", () => {
+        SoundEngine.click();
+        state.quorumN = 1200;
+        q1200.className = "crimson-seal-btn py-2 px-3 rounded-lg font-mono-ledger text-xs sm:text-sm font-semibold min-h-[40px]";
+        q1000.className = "brass-btn py-2 px-3 rounded-lg font-mono-ledger text-xs sm:text-sm font-semibold min-h-[40px]";
+        updateSortitionSimulator();
+      });
+
+      document.getElementById("runMonteCarloBtn").addEventListener("click", () => {
+        SoundEngine.clue();
+        state.mcSeedBump += 1;
+        updateSortitionSimulator();
+        showToast("Ran 5,000 sortition trials for N = " + state.quorumN.toLocaleString() + ".");
+      });
+
+      // Initial render
+      updateMeters();
+      renderDossier();
+      updateSortitionSimulator();
+    });
+  </script>
+</body>
+</html>
